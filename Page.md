@@ -1,10 +1,9 @@
-## FragmentPage
+## RouterPageSingle
 
 ### 典型应用场景
 
-- 不耦合的情况下对页面进行导航
-- 使用Router去加载Fragment
 - Fragment容器中只同时存在一个Fragment实例
+-  不耦合的前提下对Fragment进行切换和控制
 
 ### 定义Fragment
 
@@ -14,13 +13,14 @@ public class MessageFragment extends Fragment {
 }
 ```
 
-### 主体部分
+### 绑定Fragment容器
 
 ```java
 RouterPageSingle pageRouter = 
     new RouterPageSingle(getSupportFragmentManager(), containerId);
 
-// 动态注册Service
+// 注册监听，使得调用方可以控制
+// 如果不绑定生命周期，需要手动解监听
 DRouter.register(
         ServiceKey.build(IPageRouter.class)
             .setAlias("router_page_single")
@@ -46,44 +46,40 @@ pageRouter.addPageObserver(new IPageRouter.IPageObserver() {
 
 // 切换页面，可以实现自己的IPageBean
 router.showPage(new IPageBean.DefPageBean("/fragment/first/3"));
+router.popPage();
 ```
 
-> 使用方式同PageSingle类似
+## RouterPageStack
 
-- Fragment容器中可以存在多个Fragment实例
+### 典型应用场景
 
-> 差异
+- Fragment容器中以堆栈的形式存在多个Fragment实例
+-  不耦合的前提下对Fragment进行切换和控制
+-  使用方式基本类似RouterPageSingle
 
-1.创建主体部分
+### 绑定Fragment容器
 
 ```java
 RouterPageStack pageRouter = 
         new RouterPageStack(getSupportFragmentManager(), containerId);
 ```
 
+## RouterPageViewPager
 
-
-> 使用方式同PageSingle类似
+### 典型应用场景
 
 - 使用ViewPager承载Fragment
+-  不耦合的前提下对Fragment进行切换和控制
+-  使用方式基本类似RouterPageSingle
 
-> 差异
-
-1.创建主体部分
+### 绑定Fragment容器
 
 ```java
 RouterPageViewPager pageRouter = 
     new RouterPageViewPager(getSupportFragmentManager(), viewPager);
-```
-
-2.主体更新数据源
-
-```java
+// 添加数据
 pageRouter.update(
         new IPageBean.DefPageBean("/fragment/first/1"),
         new IPageBean.DefPageBean("/fragment/first/2"),
-        new IPageBean.DefPageBean("/fragment/first/3"),
-        new IPageBean.DefPageBean("/fragment/first/4"),
-        new IPageBean.DefPageBean("/fragment/first/5"),
-        new IPageBean.DefPageBean("/fragment/first/6"));
+        new IPageBean.DefPageBean("/fragment/first/3"));
 ```
