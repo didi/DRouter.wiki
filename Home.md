@@ -2,6 +2,8 @@
 
 Android路由框架，基于平台化解耦的思想，服务于组件化间通信
 
+**"版本待jcenter审核"**
+
 ## 接入方式
 
 ### 添加依赖
@@ -11,7 +13,7 @@ Android路由框架，基于平台化解耦的思想，服务于组件化间通�
 ```groovy
 buildscript {
     dependencies {
-        classpath "com.didi.drouter:drouter-plugin-proxy:1.0.0"
+        classpath "com.didi.drouter:drouter-plugin-proxy:xxx"
     }
 }
 ```
@@ -27,7 +29,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    compile "com.didi.drouter:drouter-api:1.0.0"
+    compile "com.didi.drouter:drouter-api:xxx"
 }
 ```
 
