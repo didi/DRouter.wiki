@@ -27,7 +27,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    compile "com.didi.drouter:drouter-api:1.0.1"
+    compile "com.didi.drouter:drouter-api:1.0.2"
 }
 ```
 
