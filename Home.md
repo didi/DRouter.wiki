@@ -31,7 +31,7 @@ Dependence | 2个lib+(1个plugin) | 2个lib+1个plugin | 1个lib+1个plugin
 ```groovy
 buildscript {
     dependencies {
-        classpath "com.didi.drouter:drouter-plugin-proxy:1.0.0"
+        classpath "io.github.didi:drouter-plugin-proxy:1.0.0"
     }
 }
 ```
@@ -47,7 +47,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    api "com.didi.drouter:drouter-api:1.0.4"
+    api "io.github.didi:drouter-api:1.0.6"
 }
 ```
 4.无需添加混淆规则
