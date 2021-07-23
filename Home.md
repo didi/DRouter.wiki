@@ -31,7 +31,7 @@ Dependence | 2个lib+(1个plugin) | 2个lib+1个plugin | 1个lib+1个plugin
 ```groovy
 buildscript {
     dependencies {
-        classpath "io.github.didi:drouter-plugin-proxy:1.0.0"
+        classpath "io.github.didi:drouter-plugin-proxy:1.0.1"
     }
 }
 ```
