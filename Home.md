@@ -58,6 +58,6 @@ dependencies {
 DRouter.init(application);
 ```
 
-1. 在Application中初始化，子线程加载路由表，可以重复执行，有保护
+1. 在Application中初始化，可重复执行，有保护
 2. 如果只在主进程中使用，可以省略，内部会自动执行
 3. 如果有在子进程中应用，必须在该子进程的Application中手动初始化
