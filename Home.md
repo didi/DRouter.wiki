@@ -49,7 +49,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    api "io.github.didi:drouter-api:2.1.0"
+    api "io.github.didi:drouter-api:2.1.4"
 }
 ```
 4.无需添加混淆规则
