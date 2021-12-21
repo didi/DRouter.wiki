@@ -33,7 +33,7 @@ VirtualApk | ❌ | ❌ | ✅
 ```groovy
 buildscript {
     dependencies {
-        classpath "io.github.didi:drouter-plugin-proxy:1.0.1"
+        classpath "io.github.didi:drouter-plugin-proxy:1.0.2"
     }
 }
 ```
@@ -49,7 +49,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    api "io.github.didi:drouter-api:2.1.4"
+    api "io.github.didi:drouter-api:2.2.0"
 }
 ```
 4.无需添加混淆规则
