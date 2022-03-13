@@ -19,7 +19,7 @@ Fragment路由 | ❌ | ❌ | ✅
 Service指定构造器 | ❌ | ⚠️| ✅ 
 Service多维过滤器 | ❌ | ❌ | ✅ 
 高性能跨进程 | ❌ | ❌ | ✅ 
-共享内存(完善中) | ❌ | ❌ | ✅ 
+共享内存 | ❌ | ❌ | ✅ 
 VirtualApk | ❌ | ❌ | ✅ 
 自升级插件 | ❌ | ❌ | ✅ 
 
@@ -50,7 +50,7 @@ apply plugin: 'com.didi.drouter'
 
 ```groovy
 dependencies {
-    api "io.github.didi:drouter-api:2.2.1"
+    api "io.github.didi:drouter-api:2.3.0"
 }
 ```
 4.无需添加混淆规则
@@ -60,7 +60,3 @@ dependencies {
 ```java
 DRouter.init(application);
 ```
-
-1. 在Application中初始化，可重复执行，有保护
-2. 如果只在主进程中使用，可以省略，内部会自动执行
-3. 如果有在子进程中应用，必须在该子进程的Application中手动初始化
