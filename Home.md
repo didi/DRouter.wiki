@@ -63,18 +63,18 @@ DRouter.init(application);
 
 ## 三、问题自查方法
 
-#### 1.首先确认下这些类是不是在apk里 
+### 1.首先确认下这些类是不是在apk里 
 > 可以把debug的apk拖到AndroidStudio里看看有没有目标类  
 > 遇到找不到目标的问题可能只是因为没有把module引入进来，比如   
 > api project(':xxx') 
 
-#### 2.打开编译期日志
+### 2.打开编译期日志
 > apply plugin: 'com.didi.drouter'  
 > drouter {  
 > &nbsp;&nbsp;&nbsp;&nbsp;debug = true  
 > }  
-> 编译时会有DRouter相关的日志打印
+> 编译时会有DRouter相关的日志打印  
 > 可以看到路由表，可以看到哪些类用到了DRouter，检查是否有异常
 
-#### 3.运行期日志
+### 3.运行期日志
 > Logcat中抓取 DRouterCore 关键字
