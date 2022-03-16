@@ -27,9 +27,9 @@ VirtualApk | ❌ | ❌ | ✅
 
 ## 二、接入方式
 
-### 添加依赖
+### 1. 添加依赖
 
-1.根目录下的build.gradle下添加插件依赖
+1.1 根目录下的build.gradle下添加插件依赖
 
 ```groovy
 buildscript {
@@ -39,23 +39,23 @@ buildscript {
 }
 ```
 
-2.在application module中应用插件
+1.2 在application module中应用插件
 
 ```groovy
 apply plugin: 'com.android.application'
 apply plugin: 'com.didi.drouter'
 ```
 
-3.添加Java代码依赖
+1.3 添加Java代码依赖
 
 ```groovy
 dependencies {
     api "io.github.didi:drouter-api:2.3.0"
 }
 ```
-4.无需添加混淆规则
+1.4 无需添加混淆规则
 
-### 初始化，加载路由表
+### 2. 初始化，加载路由表
 
 ```java
 DRouter.init(application);
@@ -63,12 +63,12 @@ DRouter.init(application);
 
 ## 三、问题自查方法
 
-### 1.首先确认下这些类是不是在apk里 
+### 1. 首先确认下这些类是不是在apk里 
 > 可以把debug的apk拖到AndroidStudio里看看有没有目标类  
 > 遇到找不到目标的问题可能只是因为没有把module引入进来，比如   
 > api project(':xxx') 
 
-### 2.打开编译期日志
+### 2. 打开编译期日志
 > apply plugin: 'com.didi.drouter'  
 > drouter {  
 > &nbsp;&nbsp;&nbsp;&nbsp;debug = true  
@@ -76,5 +76,5 @@ DRouter.init(application);
 > 编译时会有DRouter相关的日志打印  
 > 可以看到路由表，可以看到哪些类用到了DRouter，检查是否有异常
 
-### 3.运行期日志
+### 3. 运行期日志
 > Logcat中抓取 DRouterCore 关键字
