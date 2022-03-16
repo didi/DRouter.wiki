@@ -1,4 +1,4 @@
-## DRouter
+## 一、DRouter介绍
 
 Android路由框架，基于平台化解耦的思想，服务于组件化间通信
 
@@ -25,7 +25,7 @@ VirtualApk | ❌ | ❌ | ✅
 
 ⚠️表示虽然支持，但是使用繁琐复杂
 
-## 接入方式
+## 二、接入方式
 
 ### 添加依赖
 
@@ -60,3 +60,21 @@ dependencies {
 ```java
 DRouter.init(application);
 ```
+
+## 三、问题自查方法
+
+#### 1.首先确认下这些类是不是在apk里 
+> 可以把debug的apk拖到AndroidStudio里看看有没有目标类  
+> 遇到找不到目标的问题可能只是因为没有把module引入进来，比如   
+> api project(':xxx') 
+
+#### 2.打开编译期日志
+> apply plugin: 'com.didi.drouter'  
+> drouter {  
+> &nbsp;&nbsp;&nbsp;&nbsp;debug = true  
+> }  
+> 编译时会有DRouter相关的日志打印
+> 可以看到路由表，可以看到哪些类用到了DRouter，检查是否有异常
+
+#### 3.运行期日志
+> Logcat中抓取 DRouterCore 关键字
